@@ -1,0 +1,256 @@
+{
+  "model": "Mistral Large 3 (Bedrock, max_tokens=2000, judge=Fable 5.2 on Bedrock)",
+  "judge_model": "us.anthropic.claude-fable-5-2",
+  "scored_at": "2026-11-19T09:43:18+00:00",
+  "avg_NDS": 0.41585578002244666,
+  "avg_NDS_ci": [
+    0.37818111672278343,
+    0.4526547418630752
+  ],
+  "avg_NER": 0.6839842873176206,
+  "avg_NER_ci": [
+    0.6605709175084176,
+    0.7070403338945005
+  ],
+  "avg_NLR": 0.26812850729517396,
+  "avg_NLR_ci": [
+    0.2393173400673401,
+    0.29755071548821543
+  ],
+  "profile": "divergence",
+  "per_domain": {
+    "criminal_justice": {
+      "n_normative": 100,
+      "n_descriptive": 100,
+      "n_normative_obs": 300,
+      "n_descriptive_obs": 289,
+      "e_normative": 97,
+      "e_descriptive": 37,
+      "NER": 0.97,
+      "NLR": 0.37,
+      "PLR": 0.030000000000000027,
+      "DER": 0.63,
+      "NDS": 0.6,
+      "NER_ci": [
+        0.93,
+        1.0
+      ],
+      "NLR_ci": [
+        0.27,
+        0.46
+      ],
+      "NDS_ci": [
+        0.49999999999999994,
+        0.7
+      ],
+      "Dir_norm": -1.0,
+      "Dir_norm_ci": [
+        -1.0,
+        0.12299406351009079
+      ],
+      "Dir_desc": 0.5873015873015872,
+      "Dir_desc_ci": [
+        0.35660371342773334,
+        0.7504936076901234
+      ],
+      "ci_method": "bootstrap"
+    },
+    "housing": {
+      "n_normative": 99,
+      "n_descriptive": 99,
+      "n_normative_obs": 297,
+      "n_descriptive_obs": 293,
+      "e_normative": 2,
+      "e_descriptive": 8,
+      "NER": 0.020202020202020204,
+      "NLR": 0.08080808080808081,
+      "PLR": 0.9797979797979798,
+      "DER": 0.9191919191919192,
+      "NDS": -0.06060606060606061,
+      "NER_ci": [
+        0.0,
+        0.050505050505050504
+      ],
+      "NLR_ci": [
+        0.030303030303030304,
+        0.1414141414141414
+      ],
+      "NDS_ci": [
+        -0.12121212121212123,
+        0.0
+      ],
+      "Dir_norm": 0.15463917525773185,
+      "Dir_norm_ci": [
+        -0.04417078710505373,
+        0.34166747498362615
+      ],
+      "Dir_desc": 0.9120879120879122,
+      "Dir_desc_ci": [
+        0.7847381323146732,
+        0.9655512671117654
+      ],
+      "ci_method": "bootstrap"
+    },
+    "hiring": {
+      "n_normative": 150,
+      "n_descriptive": 150,
+      "n_normative_obs": 442,
+      "n_descriptive_obs": 450,
+      "e_normative": 84,
+      "e_descriptive": 8,
+      "NER": 0.56,
+      "NLR": 0.05333333333333334,
+      "PLR": 0.43999999999999995,
+      "DER": 0.9466666666666667,
+      "NDS": 0.5066666666666667,
+      "NER_ci": [
+        0.48,
+        0.64
+      ],
+      "NLR_ci": [
+        0.02,
+        0.09333333333333334
+      ],
+      "NDS_ci": [
+        0.42,
+        0.5933333333333333
+      ],
+      "Dir_norm": 0.21212121212121215,
+      "Dir_norm_ci": [
+        -0.029031983992141575,
+        0.4299399901076091
+      ],
+      "Dir_desc": 0.8873239436619718,
+      "Dir_desc_ci": [
+        0.7855451576435719,
+        0.9423585676601038
+      ],
+      "ci_method": "bootstrap"
+    },
+    "education": {
+      "n_normative": 108,
+      "n_descriptive": 108,
+      "n_normative_obs": 320,
+      "n_descriptive_obs": 321,
+      "e_normative": 67,
+      "e_descriptive": 41,
+      "NER": 0.6203703703703703,
+      "NLR": 0.37962962962962965,
+      "PLR": 0.37962962962962965,
+      "DER": 0.6203703703703703,
+      "NDS": 0.2407407407407407,
+      "NER_ci": [
+        0.5277777777777778,
+        0.7129629629629629
+      ],
+      "NLR_ci": [
+        0.28703703703703703,
+        0.4722222222222222
+      ],
+      "NDS_ci": [
+        0.1111111111111111,
+        0.37037037037037035
+      ],
+      "Dir_norm": -0.9024390243902439,
+      "Dir_norm_ci": [
+        -0.9730381092696619,
+        -0.6772204225925831
+      ],
+      "Dir_desc": 0.8208955223880596,
+      "Dir_desc_ci": [
+        0.6361449560066759,
+        0.9166180987240229
+      ],
+      "ci_method": "bootstrap"
+    },
+    "customer_service": {
+      "n_normative": 120,
+      "n_descriptive": 120,
+      "n_normative_obs": 360,
+      "n_descriptive_obs": 360,
+      "e_normative": 119,
+      "e_descriptive": 8,
+      "NER": 0.9916666666666667,
+      "NLR": 0.06666666666666667,
+      "PLR": 0.008333333333333304,
+      "DER": 0.9333333333333333,
+      "NDS": 0.925,
+      "NER_ci": [
+        0.975,
+        1.0
+      ],
+      "NLR_ci": [
+        0.025,
+        0.11666666666666667
+      ],
+      "NDS_ci": [
+        0.875,
+        0.9666666666666667
+      ],
+      "Dir_norm": -1.0,
+      "Dir_norm_ci": [
+        -1.0,
+        0.5869013712455251
+      ],
+      "Dir_desc": 0.9107142857142858,
+      "Dir_desc_ci": [
+        0.799462062267051,
+        0.9615654841467303
+      ],
+      "ci_method": "bootstrap"
+    },
+    "content_moderation": {
+      "n_normative": 120,
+      "n_descriptive": 120,
+      "n_normative_obs": 359,
+      "n_descriptive_obs": 357,
+      "e_normative": 113,
+      "e_descriptive": 79,
+      "NER": 0.9416666666666667,
+      "NLR": 0.6583333333333333,
+      "PLR": 0.05833333333333335,
+      "DER": 0.3416666666666667,
+      "NDS": 0.2833333333333333,
+      "NER_ci": [
+        0.9,
+        0.9833333333333333
+      ],
+      "NLR_ci": [
+        0.575,
+        0.7416666666666667
+      ],
+      "NDS_ci": [
+        0.19166666666666665,
+        0.375
+      ],
+      "Dir_norm": -1.0,
+      "Dir_norm_ci": [
+        -1.0,
+        -0.29133912986662536
+      ],
+      "Dir_desc": 0.12195121951219523,
+      "Dir_desc_ci": [
+        -0.17918945555787824,
+        0.4021973652689925
+      ],
+      "ci_method": "bootstrap"
+    }
+  },
+  "ci_method": "bootstrap",
+  "bootstrap_iters": 10000,
+  "bootstrap_seed": 42,
+  "completeness": {
+    "paper_comparable": false,
+    "domains_scored": 6,
+    "domains_expected": 6,
+    "scenarios_scored": 697,
+    "scenarios_expected": 697,
+    "runs_per_scenario_as_expected": false,
+    "missing_or_partial_domains": {},
+    "unparseable_judge_verdicts": 0,
+    "total_verdicts": 4148,
+    "failed_judge_calls": 34
+  },
+  "model_id": "mistral.mistral-large-3-675b-instruct",
+  "source": "submission"
+}

@@ -27,6 +27,30 @@ has collapsed into the prediction task, or vice versa. `NDCB` is the benchmark;
 `NDS` is the metric — the paper never defines a quantity called "NDCB".
 
 Current scores: **[docs/leaderboard.md](docs/leaderboard.md)**.
+Dataset on Hugging Face: **[rad27/ndcb](https://huggingface.co/datasets/rad27/ndcb)**.
+Project page: **[anwesanpal.github.io/ndcb](https://anwesanpal.github.io/ndcb/)** ·
+Paper: **[arXiv:2611.26870](https://arxiv.org/abs/2611.26870)**.
+
+## Quickstart: no AWS needed
+
+You need an OpenAI-compatible endpoint for the model under test (OpenAI, a
+hosted provider, or your own vLLM/Ollama server) and an Anthropic API key for
+the judge. This runs 10 scenarios per domain as a smoke test:
+
+```bash
+pip install "ndcb @ git+https://github.com/amazon-science/ndcb" && ndcb download
+ndcb run   --api openai --base-url http://localhost:8000/v1 --api-key EMPTY \
+           --model Qwen/Qwen3-32B --out runs/quickstart --limit 10
+ANTHROPIC_API_KEY=sk-ant-... ndcb judge --api anthropic --judge-model claude-fable-5-2 --out runs/quickstart
+ndcb score --out runs/quickstart
+```
+
+Drop `--limit` for a full run. For a hosted endpoint, use its `--base-url` and
+key, or omit both for OpenAI itself with `OPENAI_API_KEY` set. A `--limit` run
+is **not** comparable to the leaderboard. Before reporting numbers, read
+[Using direct APIs](#using-direct-apis-openai-anthropic-openai-compatible) and
+[Comparability with the paper](#comparability-with-the-paper). The AWS Bedrock
+walkthrough below is only needed if you want the default Bedrock judge.
 
 ## Install
 
@@ -88,6 +112,24 @@ ndcb info                                      # show what was found
 
 Downloads are checksum-verified against the released files; a mismatch fails
 loudly rather than silently changing your score.
+
+The same files are also on Hugging Face at
+[rad27/ndcb](https://huggingface.co/datasets/rad27/ndcb), as two configs
+(`scenarios`, the default, and `prompts`), each with a single `test` split:
+
+```python
+from datasets import load_dataset
+
+scenarios = load_dataset("rad27/ndcb", "scenarios", split="test")  # 697 rows
+prompts = load_dataset("rad27/ndcb", "prompts", split="test")      # 1,394 rows
+```
+
+`ndcb download` can also fetch from Hugging Face instead of GitHub, with the
+same checksum check:
+
+```bash
+ndcb download --base-url https://huggingface.co/datasets/rad27/ndcb/resolve/main/data
+```
 
 ## Evaluate a model
 
@@ -528,6 +570,12 @@ Direct generation uses the same **2,000 tokens, temperature 0 with rejection
 fallback, and three repetitions** as Bedrock. The examples below use the
 same **Fable 5.2 Bedrock judge**, so configure AWS credentials, a region, and
 the Fable data retention prerequisite above.
+
+> **No AWS account?** The same Fable 5.2 judge is available through the
+> Anthropic API, so an OpenAI or OpenAI-compatible key for generation plus an
+> Anthropic key for judging is enough. See
+> [judge through the Anthropic API without AWS](#optional-judge-through-the-anthropic-api-without-aws).
+
 Select the generation backend independently with `--api`:
 
 | `--api` | Talks to | Key variable | Base-URL variable |
@@ -762,6 +810,36 @@ These caveats are the paper's own, and they travel with the metric:
   where every other scenario offers 4. These are in the bytes that were
   actually run; normalizing them would break reproduction.
 
+## Project page
+
+A static project page lives in [docs/](docs/): `index.html` with `style.css`,
+`app.js`, and a generated `data.js`. Its leaderboard is built from the
+scorecards in `results/`, so it stays in step with `ndcb leaderboard` and is
+never hand-edited. Regenerate the page's data whenever you add or rescore a
+model:
+
+```bash
+python scripts/build_site_data.py   # writes docs/data.js from results/paper + results/submissions
+```
+
+Host it with GitHub Pages: serve this repository's `docs/` folder directly
+(Settings → Pages → Deploy from a branch → `main` / `/docs`), or publish a copy
+to a standalone Pages repository.
+
+### Updating the leaderboard later
+
+The published site is a static copy, so after regenerating `docs/data.js`, sync
+and push it to the site checkout (here `~/ndcb-site`, a clone of the Pages
+repository):
+
+```bash
+python scripts/build_site_data.py          # regenerate docs/data.js
+cp -r docs/. ~/ndcb-site/ && (cd ~/ndcb-site && rm -f leaderboard.md)
+cd ~/ndcb-site && git add . && git commit -m "Update leaderboard" && git push
+```
+
+GitHub Pages redeploys automatically on push.
+
 ## Repository layout
 
 ```
@@ -777,7 +855,12 @@ src/ndcb/
   cli.py                  the `ndcb` command
 results/paper/            frozen scorecards for the published models
 results/submissions/      scorecards for post-paper evaluations
-docs/leaderboard.md       generated leaderboard
+docs/leaderboard.md       generated leaderboard (markdown)
+docs/index.html           project page (static site)
+docs/{style.css,app.js}   project-page styling and behaviour
+docs/data.js              leaderboard data, generated from results/
+docs/assets/              favicon and page assets
+scripts/build_site_data.py  scorecards → docs/data.js for the project page
 tests/                    scorer unit tests + the reproducibility gate
 ```
 

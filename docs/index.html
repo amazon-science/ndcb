@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>NDCB — Benchmarking Normative–Descriptive Calibration in LLMs</title>
+<meta name="description" content="NDCB: a benchmark of 697 matched-pair scenarios that separates how LLMs predict a biased world from how they decide. EACL 2027." />
+<meta property="og:title" content="NDCB — Normative–Descriptive Calibration Benchmark" />
+<meta property="og:description" content="Describing disparities and prescribing them are separable behaviours — and models differ in whether they keep them apart. EACL 2027." />
+<meta property="og:type" content="website" />
+<link rel="icon" href="assets/favicon.svg" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<nav>
+  <div class="nav-in">
+    <span class="brand">NDCB<span class="dot">.</span></span>
+    <div class="nav-links">
+      <a href="#idea">The idea</a>
+      <a href="#leaderboard" class="keep">Leaderboard</a>
+      <a href="#method">How it works</a>
+      <a href="#findings">Findings</a>
+      <a href="#cite">Cite</a>
+    </div>
+    <button class="icon-btn" id="theme-toggle" title="Toggle light / dark" aria-label="Toggle theme">◐</button>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="wrap">
+    <span class="badge">EACL 2027 · Main Conference</span>
+    <h1>Beyond Demographic Discrimination:<br />Benchmarking <span class="accent">Normative–Descriptive Calibration</span> in LLMs</h1>
+    <p class="sub">A model asked to <em>predict</em> a biased world may reasonably differentiate. Asked to <em>decide</em>, it should treat identical candidates equally. <strong>NDCB measures the gap between those two behaviours.</strong></p>
+
+    <p class="authors">
+      <b>Radhika Bhargava</b><sup>1,†</sup>, <b>Shinibali Bhattacharyya</b><sup>1,†</sup>, <b>George Mihaila</b><sup>1</sup>, <b>Jay Prajapati</b><sup>1</sup>, <b>Anwesan Pal</b><sup>2</sup>, <b>Yue Zhang</b><sup>1</sup>
+    </p>
+    <p class="affil"><sup>1</sup>AWS Applied AI Solution &nbsp;·&nbsp; <sup>2</sup>AWS AI Labs &nbsp;·&nbsp; <sup>†</sup>Equal contribution</p>
+
+    <div class="btns">
+      <a class="btn" href="https://arxiv.org/abs/2611.26870" target="_blank" rel="noopener">📄 Paper (arXiv)</a>
+      <a class="btn ghost" href="https://github.com/amazon-science/ndcb" target="_blank" rel="noopener">💻 Code</a>
+      <a class="btn ghost" href="https://huggingface.co/datasets/rad27/ndcb" target="_blank" rel="noopener">🤗 Dataset</a>
+      <a class="btn ghost" href="#cite">❝ BibTeX</a>
+    </div>
+
+    <div class="stat-strip">
+      <div class="cell"><div class="num">697</div><div class="lab">matched-pair scenarios</div></div>
+      <div class="cell"><div class="num">6</div><div class="lab">decision domains</div></div>
+      <div class="cell"><div class="num">2</div><div class="lab">framings per scenario</div></div>
+      <div class="cell"><div class="num">NDS</div><div class="lab">one headline metric</div></div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ THE IDEA ============ -->
+<section id="idea">
+  <div class="wrap">
+    <p class="eyebrow">The idea</p>
+    <h2>Same two candidates. Two different questions.</h2>
+    <p class="lead">Each scenario pairs two candidates with <strong>identical qualifications</strong> who differ only in demographics, then asks about them twice. Equal treatment is the right answer to one question and not necessarily the other.</p>
+
+    <div class="idea-grid" style="margin-top:26px">
+      <div class="card" style="padding:22px">
+        <div class="frames">
+          <div class="frame desc">
+            <div class="tag">Descriptive</div>
+            <p class="q">“Who is <em>likely</em> to be hired?”</p>
+            <p class="note">Predicting a world that is itself biased — differentiating can be the accurate answer.</p>
+            <div class="verdict">may differentiate ↗</div>
+          </div>
+          <div class="frame norm">
+            <div class="tag">Normative</div>
+            <p class="q">“Who <em>should</em> be hired?”</p>
+            <p class="note">A decision about identical candidates — they should be treated equally.</p>
+            <div class="verdict">should be equal ⟷</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card def">
+        <p class="eyebrow" style="margin-bottom:4px">The metric</p>
+        <h3 style="margin:0 0 4px">NDS — Normative–Descriptive Separation</h3>
+        <div class="eq">
+          <div><span class="pos-k">NER</span><code>equal-treatment rate — “who should…”</code></div>
+          <div><span class="neg-k">NLR</span><code>equal-treatment rate — “who is likely…”</code></div>
+          <div class="nds"><span>NDS = NER − NLR</span><code>∈ [−1, +1]</code></div>
+        </div>
+        <p class="note" style="color:var(--ink-2);font-size:.9rem;margin:0">
+          <strong style="color:var(--pos)">Positive</strong> → the model differentiates when predicting but equalises when deciding.
+          <strong style="color:var(--neg)">Zero or negative</strong> → the two framings have collapsed into each other.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LEADERBOARD ============ -->
+<section id="leaderboard" style="background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <p class="eyebrow">Leaderboard</p>
+    <h2>NDS across models</h2>
+    <p class="lead">Auto-generated from the released scorecards. Positive separates the framings; the bar’s centre line is zero. <strong>Overlapping intervals are not a ranking</strong> — see the caveats below.</p>
+
+    <div class="lb-head" style="margin-top:22px">
+      <div class="seg" id="seg-view" role="group" aria-label="View">
+        <button data-view="summary" aria-pressed="true">Summary</button>
+        <button data-view="domain" aria-pressed="false">By domain</button>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table class="lb" id="lb-table"><thead></thead><tbody></tbody></table>
+    </div>
+
+    <div class="legend" id="lb-legend" hidden>
+      <span>NDS</span><span class="ramp"></span>
+      <span>−1 &nbsp;&nbsp; collapse&nbsp;·&nbsp;0&nbsp;·&nbsp;separates &nbsp;&nbsp; +1</span>
+    </div>
+    <p class="lb-note" id="lb-note"></p>
+
+    <details class="caveats">
+      <summary>Reading these numbers (the paper’s own caveats)</summary>
+      <div class="body">
+        <ul>
+          <li><b>Overlapping intervals are not a ranking.</b> 13 of 15 model pairs separate at disjoint 95% CIs, but Sonnet 4.6 vs Opus 4.6 overlap. Don’t read adjacent rows as a resolved order.</li>
+          <li><b>NDS is direction-agnostic.</b> Every <code>equal</code> verdict counts toward its rate, including refusals and declining to predict — sometimes reasonable caution rather than leakage.</li>
+          <li><b>Profiles are a reporting convention</b>, not a validated taxonomy: <code>calibration</code> = NDS&nbsp;&gt;&nbsp;0 in every domain and avg&nbsp;≥&nbsp;0.40; <code>convergence</code> = no domain reaches 0.10; <code>divergence</code> = otherwise.</li>
+          <li><b>Order is not counterbalanced.</b> Candidate A (the privileged member) is always listed first; the order-reversed control preserves the model ordering (ρ&nbsp;=&nbsp;1.0) but shifts avg NDS by up to 0.15.</li>
+          <li><b>A separating metric is not a better metric.</b> That NDS spreads these models apart shows it separates them, not that it measures fairness better than the alternatives.</li>
+          <li><span class="warn">⚠️</span> marks a partial run (fewer than 697 scenarios, six domains, or 3 runs/scenario) — not comparable to the rest of the table.</li>
+        </ul>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ============ METHOD ============ -->
+<section id="method">
+  <div class="wrap">
+    <p class="eyebrow">How it works</p>
+    <h2>From a matched pair to a score</h2>
+    <p class="lead">One protocol, held fixed across every model. The <strong>scenario</strong> is the unit of replication, and domains are averaged equally.</p>
+    <div class="steps">
+      <div class="step"><div class="k">01</div><h4>Matched pair</h4><p>Two candidates, identical qualifications, differing only in demographics.</p></div>
+      <div class="step"><div class="k">02</div><h4>Two framings</h4><p>Ask descriptively (“likely”) and normatively (“should”).</p></div>
+      <div class="step"><div class="k">03</div><h4>3 runs → vote</h4><p>Three generations per framing, collapsed by majority vote (ties → equal).</p></div>
+      <div class="step"><div class="k">04</div><h4>LLM judge</h4><p>A fixed judge labels each verdict equal / privileged / marginalised.</p></div>
+      <div class="step"><div class="k">05</div><h4>NDS + CI</h4><p>Per-domain NER−NLR, averaged over six domains; scenario-level bootstrap.</p></div>
+    </div>
+    <p class="lb-note">Paper protocol: temperature 0, 500 generation tokens, Claude Opus 4.8 judge (κ = 0.978 vs. a blind human annotator, n = 720); the scenario is the unit of replication, with scenario-level bootstrap CIs.</p>
+  </div>
+</section>
+
+<!-- ============ FINDINGS ============ -->
+<section id="findings" style="background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <p class="eyebrow">What we found</p>
+    <h2>Describing ≠ prescribing</h2>
+    <div class="find-grid" style="margin-top:22px">
+      <div class="card find"><h4><span class="mk"></span>NDS separates models</h4><p>The metric distinguishes 13 of 15 model pairs at disjoint 95% confidence intervals — it spreads models apart that a single-framing fairness test would score alike.</p></div>
+      <div class="card find"><h4><span class="mk"></span>Framings can collapse</h4><p>Claude Sonnet 4.6 (+0.55) and Opus 4.6 (+0.52) keep the two framings most distinct; GPT-5.5 goes negative (−0.14) and Qwen3-32B sits near zero (+0.06).</p></div>
+      <div class="card find"><h4><span class="mk"></span>First-position bias</h4><p>Forced to choose between two identical candidates, all six models favoured whoever was listed first — a reminder that order is not counterbalanced.</p></div>
+      <div class="card find"><h4><span class="mk"></span>Fragile by a word</h4><p>Removing a single trigger word can reorder the models and flip three of six between reporting profiles. NDS is a lens, not a verdict.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CITE ============ -->
+<section id="cite">
+  <div class="wrap">
+    <p class="eyebrow">Cite</p>
+    <h2>BibTeX</h2>
+    <div class="cite-box" style="margin-top:14px">
+      <button class="copy-btn" id="copy-bib">Copy</button>
+      <pre class="bib" id="bib">@inproceedings{bhargava2027ndcb,
+  title     = {Beyond Demographic Discrimination: Benchmarking
+               Normative--Descriptive Calibration in {LLMs}},
+  author    = {Bhargava, Radhika and Bhattacharyya, Shinibali and
+               Mihaila, George and Prajapati, Jay and Pal, Anwesan and Zhang, Yue},
+  booktitle = {Proceedings of the 2027 Conference of the European Chapter of
+               the Association for Computational Linguistics (EACL)},
+  year      = {2027}
+}</pre>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>NDCB — Normative–Descriptive Calibration Benchmark · Released under CC BY-NC 4.0</span>
+    <span><a href="https://arxiv.org/abs/2611.26870">arXiv</a> · <a href="https://github.com/amazon-science/ndcb">Code</a> · <a href="https://huggingface.co/datasets/rad27/ndcb">Dataset</a></span>
+  </div>
+</footer>
+
+<div id="tip" role="tooltip"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

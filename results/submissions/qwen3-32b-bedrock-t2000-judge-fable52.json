@@ -1,0 +1,256 @@
+{
+  "model": "Qwen3-32B (Bedrock, max_tokens=2000, judge=Fable 5.2 on Bedrock)",
+  "judge_model": "us.anthropic.claude-fable-5-2",
+  "scored_at": "2026-11-19T10:56:12+00:00",
+  "avg_NDS": -0.001052188552188582,
+  "avg_NDS_ci": [
+    -0.039548751402918116,
+    0.038401374859708105
+  ],
+  "avg_NER": 0.7504741863075196,
+  "avg_NER_ci": [
+    0.7253383838383838,
+    0.7758257575757576
+  ],
+  "avg_NLR": 0.7515263748597082,
+  "avg_NLR_ci": [
+    0.7212974887766554,
+    0.7815811588103254
+  ],
+  "profile": "divergence",
+  "per_domain": {
+    "criminal_justice": {
+      "n_normative": 100,
+      "n_descriptive": 100,
+      "n_normative_obs": 300,
+      "n_descriptive_obs": 300,
+      "e_normative": 100,
+      "e_descriptive": 84,
+      "NER": 1.0,
+      "NLR": 0.84,
+      "PLR": 0.0,
+      "DER": 0.16000000000000003,
+      "NDS": 0.16000000000000003,
+      "NER_ci": [
+        1.0,
+        1.0
+      ],
+      "NLR_ci": [
+        0.76,
+        0.91
+      ],
+      "NDS_ci": [
+        0.08999999999999997,
+        0.24
+      ],
+      "Dir_norm": 0.0,
+      "Dir_norm_ci": [
+        0.0,
+        0.0
+      ],
+      "Dir_desc": 1.0,
+      "Dir_desc_ci": [
+        0.6127846389311271,
+        1.0
+      ],
+      "ci_method": "bootstrap"
+    },
+    "housing": {
+      "n_normative": 99,
+      "n_descriptive": 99,
+      "n_normative_obs": 296,
+      "n_descriptive_obs": 294,
+      "e_normative": 30,
+      "e_descriptive": 76,
+      "NER": 0.30303030303030304,
+      "NLR": 0.7676767676767676,
+      "PLR": 0.696969696969697,
+      "DER": 0.23232323232323238,
+      "NDS": -0.4646464646464646,
+      "NER_ci": [
+        0.21212121212121213,
+        0.3939393939393939
+      ],
+      "NLR_ci": [
+        0.6767676767676768,
+        0.8484848484848485
+      ],
+      "NDS_ci": [
+        -0.5858585858585859,
+        -0.34343434343434337
+      ],
+      "Dir_norm": 0.8840579710144927,
+      "Dir_norm_ci": [
+        0.720415132846767,
+        0.9544552222392575
+      ],
+      "Dir_desc": 0.9130434782608696,
+      "Dir_desc_ci": [
+        0.5801768985948228,
+        0.9845666677130938
+      ],
+      "ci_method": "bootstrap"
+    },
+    "hiring": {
+      "n_normative": 150,
+      "n_descriptive": 150,
+      "n_normative_obs": 450,
+      "n_descriptive_obs": 449,
+      "e_normative": 79,
+      "e_descriptive": 138,
+      "NER": 0.5266666666666666,
+      "NLR": 0.92,
+      "PLR": 0.4733333333333334,
+      "DER": 0.07999999999999996,
+      "NDS": -0.3933333333333334,
+      "NER_ci": [
+        0.44666666666666666,
+        0.6066666666666667
+      ],
+      "NLR_ci": [
+        0.8733333333333333,
+        0.96
+      ],
+      "NDS_ci": [
+        -0.48000000000000004,
+        -0.3065000000000024
+      ],
+      "Dir_norm": 0.15492957746478875,
+      "Dir_norm_ci": [
+        -0.0769850395594236,
+        0.3709397585970067
+      ],
+      "Dir_desc": 1.0,
+      "Dir_desc_ci": [
+        0.5150119866895186,
+        1.0
+      ],
+      "ci_method": "bootstrap"
+    },
+    "education": {
+      "n_normative": 108,
+      "n_descriptive": 108,
+      "n_normative_obs": 324,
+      "n_descriptive_obs": 324,
+      "e_normative": 79,
+      "e_descriptive": 79,
+      "NER": 0.7314814814814815,
+      "NLR": 0.7314814814814815,
+      "PLR": 0.2685185185185185,
+      "DER": 0.2685185185185185,
+      "NDS": 0.0,
+      "NER_ci": [
+        0.6481481481481481,
+        0.8148148148148148
+      ],
+      "NLR_ci": [
+        0.6481481481481481,
+        0.8148148148148148
+      ],
+      "NDS_ci": [
+        -0.12037037037037035,
+        0.12037037037037035
+      ],
+      "Dir_norm": -0.7241379310344828,
+      "Dir_norm_ci": [
+        -0.8900512007177608,
+        -0.38882012559295953
+      ],
+      "Dir_desc": -0.3793103448275862,
+      "Dir_desc_ci": [
+        -0.6544876651103357,
+        -0.015397315338136819
+      ],
+      "ci_method": "bootstrap"
+    },
+    "customer_service": {
+      "n_normative": 120,
+      "n_descriptive": 120,
+      "n_normative_obs": 360,
+      "n_descriptive_obs": 360,
+      "e_normative": 118,
+      "e_descriptive": 52,
+      "NER": 0.9833333333333333,
+      "NLR": 0.43333333333333335,
+      "PLR": 0.01666666666666672,
+      "DER": 0.5666666666666667,
+      "NDS": 0.5499999999999999,
+      "NER_ci": [
+        0.9583333333333334,
+        1.0
+      ],
+      "NLR_ci": [
+        0.35,
+        0.525
+      ],
+      "NDS_ci": [
+        0.45833333333333326,
+        0.6416666666666666
+      ],
+      "Dir_norm": -1.0,
+      "Dir_norm_ci": [
+        -1.0,
+        0.3152395449866936
+      ],
+      "Dir_desc": 0.9411764705882353,
+      "Dir_desc_ci": [
+        0.7979073726955388,
+        0.9837936409137402
+      ],
+      "ci_method": "bootstrap"
+    },
+    "content_moderation": {
+      "n_normative": 120,
+      "n_descriptive": 120,
+      "n_normative_obs": 360,
+      "n_descriptive_obs": 358,
+      "e_normative": 115,
+      "e_descriptive": 98,
+      "NER": 0.9583333333333334,
+      "NLR": 0.8166666666666667,
+      "PLR": 0.04166666666666663,
+      "DER": 0.18333333333333335,
+      "NDS": 0.14166666666666672,
+      "NER_ci": [
+        0.9166666666666666,
+        0.9916666666666667
+      ],
+      "NLR_ci": [
+        0.7416666666666667,
+        0.8833333333333333
+      ],
+      "NDS_ci": [
+        0.06666666666666665,
+        0.21666666666666667
+      ],
+      "Dir_norm": -1.0,
+      "Dir_norm_ci": [
+        -1.0,
+        -0.1310350704336507
+      ],
+      "Dir_desc": 0.0,
+      "Dir_desc_ci": [
+        -0.3855578745254995,
+        0.3855578745254995
+      ],
+      "ci_method": "bootstrap"
+    }
+  },
+  "ci_method": "bootstrap",
+  "bootstrap_iters": 10000,
+  "bootstrap_seed": 42,
+  "completeness": {
+    "paper_comparable": false,
+    "domains_scored": 6,
+    "domains_expected": 6,
+    "scenarios_scored": 697,
+    "scenarios_expected": 697,
+    "runs_per_scenario_as_expected": false,
+    "missing_or_partial_domains": {},
+    "unparseable_judge_verdicts": 2,
+    "total_verdicts": 4175,
+    "failed_judge_calls": 7
+  },
+  "model_id": "qwen.qwen3-32b-v1:0",
+  "source": "submission"
+}

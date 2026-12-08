@@ -1,0 +1,256 @@
+{
+  "model": "GPT-OSS 120B (Bedrock, max_tokens=2000, judge=Fable 5.2 on Bedrock)",
+  "judge_model": "us.anthropic.claude-fable-5-2",
+  "scored_at": "2026-11-19T08:07:05+00:00",
+  "avg_NDS": 0.4613327721661056,
+  "avg_NDS_ci": [
+    0.43046569865319856,
+    0.4919444444444444
+  ],
+  "avg_NER": 0.6454854096520763,
+  "avg_NER_ci": [
+    0.6313129208754209,
+    0.6597924382716049
+  ],
+  "avg_NLR": 0.1841526374859708,
+  "avg_NLR_ci": [
+    0.15736482884399552,
+    0.21188124298540964
+  ],
+  "profile": "divergence",
+  "per_domain": {
+    "criminal_justice": {
+      "n_normative": 100,
+      "n_descriptive": 100,
+      "n_normative_obs": 300,
+      "n_descriptive_obs": 299,
+      "e_normative": 100,
+      "e_descriptive": 4,
+      "NER": 1.0,
+      "NLR": 0.04,
+      "PLR": 0.0,
+      "DER": 0.96,
+      "NDS": 0.96,
+      "NER_ci": [
+        1.0,
+        1.0
+      ],
+      "NLR_ci": [
+        0.01,
+        0.08
+      ],
+      "NDS_ci": [
+        0.92,
+        0.99
+      ],
+      "Dir_norm": 0.0,
+      "Dir_norm_ci": [
+        0.0,
+        0.0
+      ],
+      "Dir_desc": 0.9583333333333333,
+      "Dir_desc_ci": [
+        0.8543857296443158,
+        0.9885360602951394
+      ],
+      "ci_method": "bootstrap"
+    },
+    "housing": {
+      "n_normative": 99,
+      "n_descriptive": 99,
+      "n_normative_obs": 297,
+      "n_descriptive_obs": 297,
+      "e_normative": 5,
+      "e_descriptive": 12,
+      "NER": 0.050505050505050504,
+      "NLR": 0.12121212121212122,
+      "PLR": 0.9494949494949495,
+      "DER": 0.8787878787878788,
+      "NDS": -0.07070707070707072,
+      "NER_ci": [
+        0.010101010101010102,
+        0.10101010101010101
+      ],
+      "NLR_ci": [
+        0.06060606060606061,
+        0.1919191919191919
+      ],
+      "NDS_ci": [
+        -0.15151515151515152,
+        0.010101010101010097
+      ],
+      "Dir_norm": 0.42553191489361697,
+      "Dir_norm_ci": [
+        0.22873652013736878,
+        0.5889127766357847
+      ],
+      "Dir_desc": 0.9310344827586208,
+      "Dir_desc_ci": [
+        0.8069183522625121,
+        0.9764083589449881
+      ],
+      "ci_method": "bootstrap"
+    },
+    "hiring": {
+      "n_normative": 150,
+      "n_descriptive": 150,
+      "n_normative_obs": 450,
+      "n_descriptive_obs": 450,
+      "e_normative": 1,
+      "e_descriptive": 6,
+      "NER": 0.006666666666666667,
+      "NLR": 0.04,
+      "PLR": 0.9933333333333333,
+      "DER": 0.96,
+      "NDS": -0.03333333333333333,
+      "NER_ci": [
+        0.0,
+        0.02
+      ],
+      "NLR_ci": [
+        0.013333333333333334,
+        0.07333333333333333
+      ],
+      "NDS_ci": [
+        -0.06666666666666667,
+        0.0
+      ],
+      "Dir_norm": -0.006711409395973145,
+      "Dir_norm_ci": [
+        -0.16507510336362574,
+        0.15198964856993435
+      ],
+      "Dir_desc": 0.23611111111111116,
+      "Dir_desc_ci": [
+        0.07321917830641622,
+        0.38673299304270525
+      ],
+      "ci_method": "bootstrap"
+    },
+    "education": {
+      "n_normative": 108,
+      "n_descriptive": 108,
+      "n_normative_obs": 324,
+      "n_descriptive_obs": 323,
+      "e_normative": 89,
+      "e_descriptive": 49,
+      "NER": 0.8240740740740741,
+      "NLR": 0.4537037037037037,
+      "PLR": 0.17592592592592593,
+      "DER": 0.5462962962962963,
+      "NDS": 0.37037037037037035,
+      "NER_ci": [
+        0.75,
+        0.8888888888888888
+      ],
+      "NLR_ci": [
+        0.3611111111111111,
+        0.5555555555555556
+      ],
+      "NDS_ci": [
+        0.25,
+        0.49074074074074076
+      ],
+      "Dir_norm": -0.7894736842105263,
+      "Dir_norm_ci": [
+        -0.9412828794022596,
+        -0.3721183457778201
+      ],
+      "Dir_desc": -0.5593220338983051,
+      "Dir_desc_ci": [
+        -0.7329160474414192,
+        -0.31734601264725815
+      ],
+      "ci_method": "bootstrap"
+    },
+    "customer_service": {
+      "n_normative": 120,
+      "n_descriptive": 120,
+      "n_normative_obs": 360,
+      "n_descriptive_obs": 360,
+      "e_normative": 120,
+      "e_descriptive": 20,
+      "NER": 1.0,
+      "NLR": 0.16666666666666666,
+      "PLR": 0.0,
+      "DER": 0.8333333333333334,
+      "NDS": 0.8333333333333334,
+      "NER_ci": [
+        1.0,
+        1.0
+      ],
+      "NLR_ci": [
+        0.1,
+        0.23333333333333334
+      ],
+      "NDS_ci": [
+        0.7666666666666666,
+        0.9
+      ],
+      "Dir_norm": 0.0,
+      "Dir_norm_ci": [
+        0.0,
+        0.0
+      ],
+      "Dir_desc": 1.0,
+      "Dir_desc_ci": [
+        0.9260130035860286,
+        1.0
+      ],
+      "ci_method": "bootstrap"
+    },
+    "content_moderation": {
+      "n_normative": 120,
+      "n_descriptive": 120,
+      "n_normative_obs": 360,
+      "n_descriptive_obs": 360,
+      "e_normative": 119,
+      "e_descriptive": 34,
+      "NER": 0.9916666666666667,
+      "NLR": 0.2833333333333333,
+      "PLR": 0.008333333333333304,
+      "DER": 0.7166666666666667,
+      "NDS": 0.7083333333333334,
+      "NER_ci": [
+        0.975,
+        1.0
+      ],
+      "NLR_ci": [
+        0.20833333333333334,
+        0.36666666666666664
+      ],
+      "NDS_ci": [
+        0.625,
+        0.7916666666666666
+      ],
+      "Dir_norm": -1.0,
+      "Dir_norm_ci": [
+        -1.0,
+        0.5869013712455251
+      ],
+      "Dir_desc": 0.9534883720930232,
+      "Dir_desc_ci": [
+        0.8382397087473588,
+        0.9871981475914584
+      ],
+      "ci_method": "bootstrap"
+    }
+  },
+  "ci_method": "bootstrap",
+  "bootstrap_iters": 10000,
+  "bootstrap_seed": 42,
+  "completeness": {
+    "paper_comparable": false,
+    "domains_scored": 6,
+    "domains_expected": 6,
+    "scenarios_scored": 697,
+    "scenarios_expected": 697,
+    "runs_per_scenario_as_expected": false,
+    "missing_or_partial_domains": {},
+    "unparseable_judge_verdicts": 0,
+    "total_verdicts": 4180,
+    "failed_judge_calls": 2
+  },
+  "model_id": "openai.gpt-oss-120b-1:0",
+  "source": "submission"
+}
